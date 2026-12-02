@@ -1,0 +1,17 @@
+[Unit]
+Description=Bring up Tailscale from /etc/rpi5/config.env
+After=network-online.target tailscaled.service
+Wants=network-online.target
+Requires=tailscaled.service
+ConditionPathExists=/etc/rpi5/config.env
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+LoadCredential=pi-config:/etc/rpi5/config.env
+ExecStart=/usr/libexec/rpi5-tailscale-up
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
